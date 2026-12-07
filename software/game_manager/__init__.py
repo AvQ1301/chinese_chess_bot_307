@@ -1,2 +1,1 @@
-# CCR3 - Game Manager Module
-# Main game loop and state machine
+"""Game orchestration entrypoints for live play and play-with-measurement modes."""

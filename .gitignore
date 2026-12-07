@@ -1,5 +1,5 @@
 # ========================
-# Python
+# Python & Environments
 # ========================
 __pycache__/
 *.py[cod]
@@ -14,21 +14,9 @@ venv/
 env/
 
 # ========================
-# C/C++ (Firmware)
+# Environment & IDE
 # ========================
-*.o
-*.obj
-*.elf
-*.hex
-*.bin
-*.map
-.pio/
-.pioenvs/
-.piolibdeps/
-
-# ========================
-# IDE & Editor
-# ========================
+.env
 .vscode/
 .idea/
 *.swp
@@ -36,6 +24,82 @@ env/
 *~
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# ========================
+# External Engines & Archives
+# ========================
+*.exe
+*.nnue
+*.zip
+*.rar
+wukong-xiangqi-main/
+eleeye-master/
+
+# ========================
+# Model Weights (best_val_loss.pt > 100MB GitHub limit on public fork)
+# ========================
+*.pt
+!software/vision/models/best (5).pt
+!software/vision/models/best (7).pt
+software/vision/models/best_val_loss.pt
+*.onnx
+*.tflite
+*.weights
+*.h5
+
+# ========================
+# C/C++ & Arduino Build Artifacts
+# ========================
+build_suction_measure/
+.pio/
+.pioenvs/
+.piolibdeps/
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.eep
+*.map
+
+# ========================
+# Runtime Captures, Measurement Outputs & Logs
+# ========================
+captured_images/
+piece_accuracy_results/
+engine_suction_results/
+move_accuracy_results/
+yolo_image_results/
+test_images/
+dữ liệu sai số/
+logs/
+tmp/
+.tmp/
+Ultralytics/
+*.log
+*.tmp
+*.bak
+
+# ========================
+# Local Archives & Scratch Files
+# ========================
+archive_review_20261109/
+backups/
+output/
+outputs/
+quiz_input/
+Boá/
+chinese_chess_bot_307/
+in.txt
+Xu ly sai so*
+temp_engines.py
+
+# ========================
+# Datasets & Node
+# ========================
+datasets/data/
+node_modules/
 
 # ========================
 # MATLAB / Simulink
@@ -44,48 +108,3 @@ Thumbs.db
 slprj/
 *.autosave
 *.asv
-
-# ========================
-# CAD Files (large binaries - use Git LFS)
-# ========================
-# *.SLDPRT
-# *.SLDASM
-# *.STEP
-# *.STL
-
-# ========================
-# ML Models (large files)
-# ========================
-*.pt
-*.onnx
-*.tflite
-*.weights
-*.h5
-
-# ========================
-# Dataset (large files)
-# ========================
-datasets/data/
-datasets/*.zip
-datasets/*.tar.gz
-
-# ========================
-# Node.js
-# ========================
-node_modules/
-
-# ========================
-# Logs & Temp
-# ========================
-*.log
-*.tmp
-logs/
-tmp/
-.tmp/
-
-# ========================
-# OS
-# ========================
-.DS_Store
-Thumbs.db
-desktop.ini

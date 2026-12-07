@@ -1,7 +1,7 @@
 #!/bin/bash
 # ============================================
 # CCR3 - Chinese Chess Robot
-# Run Script - Khởi chạy hệ thống
+# Run Script - Khoi chay he thong
 # ============================================
 
 set -e
@@ -11,14 +11,12 @@ echo "  CCR3 - Chinese Chess Robot"
 echo "  Starting system..."
 echo "========================================"
 
-# Activate virtual environment
 if [ -d ".venv" ]; then
+    # shellcheck disable=SC1091
     source .venv/bin/activate
 else
     echo "Virtual environment not found. Run ./scripts/setup.sh first!"
     exit 1
 fi
 
-# Run main application
-echo "Starting Game Manager..."
-python3 software/game_manager/main.py "$@"
+python3 -m software.game_manager.main "$@"
