@@ -146,6 +146,9 @@ Chỉnh các thông số trong `.env` cho đúng máy của bạn (`CAMERA_INDEX
 
 ## 4. Hướng dẫn sử dụng
 
+> [!TIP]
+> **Người mới tải dự án về lần đầu**: xem hướng dẫn chi tiết từng bước từ lúc clone đến lúc robot gắp quân tại **[docs/guides/HUONG_DAN_CAI_DAT_VA_CHAY_ROBOT.md](docs/guides/HUONG_DAN_CAI_DAT_VA_CHAY_ROBOT.md)**.
+
 ### 4.1. Nạp Firmware vào Arduino Uno
 - Chế độ **chơi cờ thông thường**: nạp [firmware/robotchess_uno/robotchess_uno.ino](firmware/robotchess_uno/robotchess_uno.ino).
 - Chế độ **chơi cờ & đo tâm giác hút**: nạp [firmware/robotchess_measure/robotchess_measure.ino](firmware/robotchess_measure/robotchess_measure.ino).
@@ -207,6 +210,7 @@ Bộ kiểm thử chạy hoàn toàn ngoại tuyến bằng camera/serial giả 
 
 ## 7. Tài liệu chi tiết
 
+- [Hướng dẫn cài đặt & chạy robot từ A–Z](docs/guides/HUONG_DAN_CAI_DAT_VA_CHAY_ROBOT.md)
 - [Kiến trúc hệ thống](docs/architecture.md)
 - [Hướng dẫn chơi cờ và đo tâm giác hút](docs/guides/HUONG_DAN_CHOI_CO_VA_DO.md)
 - [Hướng dẫn đo sai số giác hút độc lập](docs/guides/HUONG_DAN_DO_TAM_GIAC_HUT.md)

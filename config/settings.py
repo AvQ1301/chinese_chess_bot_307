@@ -8,6 +8,24 @@ MODELS_DIR = PROJECT_ROOT / "software" / "vision" / "models"
 CALIBRATION_DIR = PROJECT_ROOT / "config" / "calibration"
 
 
+def _load_dotenv(dotenv_path):
+    """Populate os.environ from a local .env file without overriding explicit env vars."""
+    if not dotenv_path.is_file():
+        return
+    for raw_line in dotenv_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip("'\"")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_dotenv(PROJECT_ROOT / ".env")
+
+
 def _get_str(name, default):
     return os.getenv(name, default)
 
