@@ -1,63 +1,48 @@
-"""
-CCR3 - Chinese Chess Robot
-Game Manager - Main Entry Point
+"""Unified CLI dispatcher for CCR3 runtime modes (play, measure, accuracy, suction)."""
 
-State Machine:
-    IDLE → DETECT → THINK → MOVE → WAIT → DETECT → ...
-"""
+from __future__ import annotations
 
+import argparse
+import sys
+from pathlib import Path
 
-class GameState:
-    IDLE = "IDLE"
-    DETECT = "DETECT"
-    THINK = "THINK"
-    MOVE = "MOVE"
-    WAIT = "WAIT"
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
-class GameManager:
-    def __init__(self):
-        self.state = GameState.IDLE
-        # TODO: Initialize vision, engine, control modules
+def main(argv=None):
+    """Route CCR3 invocation to the requested gameplay or measurement entrypoint."""
+    parser = argparse.ArgumentParser(description="CCR3 - Chinese Chess Robot Launcher")
+    parser.add_argument(
+        "--mode",
+        choices=("play", "measure", "accuracy", "suction"),
+        default="play",
+        help="Che do chay: play (choi co), measure (choi + do giac hut), accuracy (do sai so quan), suction (do giac hut don le)",
+    )
+    args, remaining = parser.parse_known_args(argv)
 
-    def run(self):
-        """Main game loop"""
-        print("CCR3 - Chinese Chess Robot")
-        print("Starting game manager...")
+    if args.mode == "play":
+        from software.game_manager.play_robot import main as play_main
 
-        while True:
-            if self.state == GameState.IDLE:
-                self._handle_idle()
-            elif self.state == GameState.DETECT:
-                self._handle_detect()
-            elif self.state == GameState.THINK:
-                self._handle_think()
-            elif self.state == GameState.MOVE:
-                self._handle_move()
-            elif self.state == GameState.WAIT:
-                self._handle_wait()
+        sys.argv = [sys.argv[0], *remaining]
+        play_main()
+        return 0
+    if args.mode == "measure":
+        from software.game_manager.play_and_measure import main as measure_main
 
-    def _handle_idle(self):
-        # TODO: Wait for game start signal
-        pass
+        return measure_main(remaining)
+    if args.mode == "accuracy":
+        from software.measurement.piece_accuracy import main as accuracy_main
 
-    def _handle_detect(self):
-        # TODO: Capture image and detect board state
-        pass
+        sys.argv = [sys.argv[0], *remaining]
+        accuracy_main()
+        return 0
+    if args.mode == "suction":
+        from software.measurement.measure_suction_error import main as suction_main
 
-    def _handle_think(self):
-        # TODO: Send FEN to engine and get best move
-        pass
-
-    def _handle_move(self):
-        # TODO: Execute robot movement
-        pass
-
-    def _handle_wait(self):
-        # TODO: Wait for opponent's move
-        pass
+        return suction_main(remaining)
+    return 1
 
 
 if __name__ == "__main__":
-    gm = GameManager()
-    gm.run()
+    raise SystemExit(main())

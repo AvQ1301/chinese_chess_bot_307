@@ -1,12 +1,20 @@
 # CCR3 - Chinese Chess Robot
-# Python dependencies
+# Python Runtime Dependencies
 
-# Computer Vision
-opencv-python
-numpy
+# Computer Vision & Image Processing
+opencv-python>=4.9.0
+numpy>=1.26.0
+cv2-enumerate-cameras>=1.4.0
 
-# AI / Object Detection
-ultralytics  # YOLOv8
+# Deep Learning / YOLO Piece Detection
+ultralytics>=8.3.0
+torch>=2.2.0
+torchvision>=0.17.0
 
-# Firmware toolchain
-platformio
+# Hardware Communication (Arduino Serial)
+pyserial>=3.5
+
+# Measurement Reporting & Visualization
+openpyxl>=3.1.0
+pillow>=10.0.0
+matplotlib>=3.8.0

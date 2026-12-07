@@ -1,0 +1,24 @@
+{
+  "command_id": "cmd_1793592373374",
+  "created_at": "2026-11-02T11:06:13",
+  "fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR b - - 0 1",
+  "robot_side": "b",
+  "move_uci": "b7e7",
+  "mode": "mode_1_move",
+  "steps": [
+    {
+      "step": "move_piece",
+      "from": {
+        "label": "C2",
+        "x_mm": 94.3,
+        "y_mm": 250.9,
+        "piece": "b_cannon"
+      },
+      "to": {
+        "label": "C5",
+        "x_mm": 1.8,
+        "y_mm": 250.0
+      }
+    }
+  ]
+}
